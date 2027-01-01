@@ -12,7 +12,7 @@ function app(path) {
     };
     if (req.url === '/health' && req.method === 'GET') {
       const healthy = process.env.FAIL_VERSION !== version;
-      return json(healthy ? 503 : 503, { version, healthy });
+      return json(healthy ? 200 : 503, { version, healthy });
     }
     if (req.url === '/marker' && req.method === 'POST') {
       db.prepare('INSERT OR IGNORE INTO marker VALUES(1, ?)').run('trial-140');
