@@ -1,0 +1,18 @@
+name: Delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  delivery-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    container: node:22-bookworm-slim
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm test
